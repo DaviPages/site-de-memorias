@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costurando Memórias - Nosso Álbum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-claro: #b8e2f4;
+            --azul-pastel: #a1d2f2;
+            --rosa-pastel: #f8c8dc;
+            --laranja-pastel: #ffd8b5;
+            --lavanda: #e6d4f7;
+            --verde-pastel: #d4f0c5;
+            --rosa-claro: #ffe6f2;
+            --azul-gelo: #e6f7ff;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--azul-gelo) 0%, var(--rosa-claro) 100%);
+            color: #5a5a5a;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: linear-gradient(90deg, var(--azul-pastel) 0%, var(--rosa-pastel) 50%, var(--laranja-pastel) 100%);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: white;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--azul-pastel) 0%, var(--rosa-pastel) 50%, var(--laranja-pastel) 100%);
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .heart-icon {
+            color: #ff6b8b;
+            margin: 0 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .memory-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .memory-card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-date {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #ff6b8b;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-color-1 {
+            background: linear-gradient(to bottom right, var(--azul-claro), var(--azul-pastel));
+        }
+
+        .card-color-2 {
+            background: linear-gradient(to bottom right, var(--rosa-pastel), var(--laranja-pastel));
+        }
+
+        .card-color-3 {
+            background: linear-gradient(to bottom right, var(--lavanda), var(--azul-claro));
+        }
+
+        .card-color-4 {
+            background: linear-gradient(to bottom right, var(--laranja-pastel), var(--verde-pastel));
+        }
+
+        .card-color-5 {
+            background: linear-gradient(to bottom right, var(--rosa-pastel), var(--lavanda));
+        }
+
+        .card-color-6 {
+            background: linear-gradient(to bottom right, var(--azul-pastel), var(--verde-pastel));
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #444;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-title i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .card-text {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: rgba(182, 222, 244, 0.3);
+            color: #5a7d9a;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(90deg, var(--azul-pastel) 0%, var(--rosa-pastel) 100%);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            background: linear-gradient(90deg, var(--azul-pastel) 0%, var(--rosa-pastel) 50%, var(--laranja-pastel) 100%);
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: white;
+            color: #ff6b8b;
+            transform: translateY(-5px);
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 182, 193, 0.5);
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 80%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .intro p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="header-content">
+            <h1>Costurando Memórias</h1>
+            <p class="subtitle">Um álbum digital do nosso amor, onde cada foto e palavra conta uma parte da nossa história juntos</p>
+        </div>
+    </header>
+
+    <!-- Corações flutuantes -->
+    <div class="floating-hearts" id="hearts-container"></div>
+
+    <div class="container">
+        <!-- Introdução -->
+        <section class="intro">
+            <p>
+                Que tal guardar nossas memórias na nuvem? hahah era só para ver se vc ia entender o trocadilho
+                <i class="fas fa-heart heart-icon"></i> 
+                Cada foto, cada memória, cada risada e cada olhar trocado estão aqui registrados para que possamos revisitar sempre que o coração pedir.
+            </p>
+        </section>
+
+        <!-- Controles de filtro -->
+        <div class="controls">
+            <button class="filter-btn active" data-filter="all">
+                <i class="fas fa-images"></i> Todas as Memórias
+            </button>
+            <button class="filter-btn" data-filter="viagens">
+                <i class="fas fa-map-marker-alt"></i> Viagens
+            </button>
+            <button class="filter-btn" data-filter="especiais">
+                <i class="fas fa-star"></i> Momentos Especiais
+            </button>
+            <button class="filter-btn" data-filter="cotidiano">
+                <i class="fas fa-home"></i> Cotidiano
+            </button>
+            <button class="filter-btn" data-filter="primeiros">
+                <i class="fas fa-heart"></i> Primeiros Momentos
+            </button>
+        </div>
+
+        <!-- Galeria de memórias -->
+        <div class="gallery" id="gallery">
+            <!-- Memória 1 -->
+            <div class="memory-card" data-category="primeiros">
+                <div class="card-header card-color-1">
+                    <div class="card-date">15/03/2021</div>
+                    <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Nosso primeiro encontro" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title"><i class="fas fa-heart"></i> Onde Tudo Começou</h3>
+                    <p class="card-text">Nosso primeiro encontro no café da esquina. Lembro perfeitamente do seu sorriso tímido e da conversa que não tinha fim. O dia estava ensolarado, mas o que realmente iluminou meu dia foi conhecer você.</p>
+                    <div class="card-tags">
+                        <span class="tag">primeiro encontro</span>
+                        <span class="tag">nervosismo</span>
+                        <span class="tag">felicidade</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memória 2 -->
+            <div class="memory-card" data-category="viagens">
+                <div class="card-header card-color-2">
+                    <div class="card-date">22/07/2021</div>
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Viagem à praia" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title"><i class="fas fa-umbrella-beach"></i> Primeira Viagem Juntos</h3>
+                    <p class="card-text">Nossos pés na areia, o som do mar e seu abraço aconchegante. Essa viagem foi mágica! Descobrimos que somos companheiros de aventura e que juntos podemos ir a qualquer lugar.</p>
+                    <div class="card-tags">
+                        <span class="tag">praia</span>
+                        <span class="tag">aventura</span>
+                        <span class="tag">mar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memória 3 -->
+            <div class="memory-card" data-category="especiais">
+                <div class="card-header card-color-3">
+                    <div class="card-date">14/02/2022</div>
+                    <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Nosso primeiro aniversário" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title"><i class="fas fa-birthday-cake"></i> Primeiro Aniversário Juntos</h3>
+                    <p class="card-text">Celebrando um ano de risadas, cumplicidade e amor crescente. Você preparou uma surpresa incrível e eu chorei de felicidade. Cada dia ao seu lado é um presente.</p>
+                    <div class="card-tags">
+                        <span class="tag">aniversário</span>
+                        <span class="tag">surpresa</span>
+                        <span class="tag">celebração</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memória 4 -->
+            <div class="memory-card" data-category="cotidiano">
+                <div class="card-header card-color-4">
+                    <div class="card-date">05/09/2022</div>
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Noite de filmes" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title"><i class="fas fa-film"></i> Noites de Filme e Pipoca</h3>
+                    <p class="card-text">Nossas noites aconchegantes no sofá, com filmes ruins, pipoca e seu abraço. São nessas horas simples que percebo o quanto a vida é boa ao seu lado.</p>
+                    <div class="card-tags">
+                        <span class="tag">conforto</span>
+                        <span class="tag">simplicidade</span>
+                        <span class="tag">casa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memória 5 -->
+            <div class="memory-card" data-category="viagens">
+                <div class="card-header card-color-5">
+                    <div class="card-date">18/12/2022</div>
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Férias na montanha" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title"><i class="fas fa-mountain"></i> Férias na Montanha</h3>
+                    <p class="card-text">Nossa aventura nas montanhas! Você enfrentando seu medo de altura e eu tentando não rir (mas rindo muito). O pôr do sol visto do alto foi um dos momentos mais bonitos da minha vida.</p>
+                    <div class="card-tags">
+                        <span class="tag">montanha</span>
+                        <span class="tag">natureza</span>
+                        <span class="tag">aventura</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memória 6 -->
+            <div class="memory-card" data-category="especiais">
+                <div class="card-header card-color-6">
+                    <div class="card-date">10/06/2023</div>
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Jantar especial" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title"><i class="fas fa-utensils"></i> Jantar Surpresa</h3>
+                    <p class="card-text">O dia em que decidi preparar um jantar especial para você. Queimei o arroz, o molho ficou salgado, mas você disse que foi a melhor refeição da sua vida. Te amo por me amar mesmo nas minhas tentativas falhas.</p>
+                    <div class="card-tags">
+                        <span class="tag">surpresa</span>
+                        <span class="tag">culinária</span>
+                        <span class="tag">amor</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="footer">
+            <h3>Costurando Memórias</h3>
+            <p>Este álbum é uma celebração do nosso amor em crescimento. Cada página representa um capítulo da nossa história, e mal posso esperar para escrever os próximos ao seu lado.</p>
+            <p>Com todo meu amor, para sempre.</p>
+            
+            <div class="social-icons">
+                <a href="#" title="Compartilhar no Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="Salvar como PDF"><i class="fas fa-file-pdf"></i></a>
+                <a href="#" title="Imprimir álbum"><i class="fas fa-print"></i></a>
+                <a href="#" title="Adicionar nova memória"><i class="fas fa-plus-circle"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Criar corações flutuantes
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const colors = ['#ffb6c1', '#ffd8b5', '#b8e2f4', '#f8c8dc', '#e6d4f7'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Filtro de categorias
+        function setupFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const memoryCards = document.querySelectorAll('.memory-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove a classe ativa de todos os botões
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Adiciona a classe ativa ao botão clicado
+                    button.classList.add('active');
+                    
+                    const filter = button.getAttribute('data-filter');
+                    
+                    memoryCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+        
+        // Efeito de hover nos cartões com delay
+        function setupCardHover() {
+            const cards = document.querySelectorAll('.memory-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+        }
+        
+        // Inicialização quando a página carrega
+        document.addEventListener('DOMContentLoaded', () => {
+            createHearts();
+            setupFilters();
+            setupCardHover();
+            
+            // Efeito de digitação no subtítulo
+            const subtitle = document.querySelector('.subtitle');
+            const originalText = subtitle.textContent;
+            subtitle.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < originalText.length) {
+                    subtitle.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 30);
+                }
+            };
+            
+            // Inicia o efeito após um breve delay
+            setTimeout(typeWriter, 1000);
+        });
+    </script>
+</body>
+</html>
